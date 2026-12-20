@@ -36,6 +36,7 @@ A push to `main` runs "CI (fork)", and both jobs, "Test (OSS) / Tests (SQLite)" 
 
 - `.github/workflows/test.yml`: the runner image the test jobs use.
 - Any further failure that appears once the test steps run again on the branch, fixed at its cause, one commit per cause.
+- `Gemfile.lock` and `Gemfile.saas.lock`: jwt 3.2.0 → 3.4.0 and crass 1.0.8 → 1.0.10, the same lines as upstream `890b27030` and `d4bb7a241`. Added during delivery by Etienne's decision (see `## Decisions`).
 
 ## Out of scope
 
@@ -66,6 +67,8 @@ A push to `main` runs "CI (fork)", and both jobs, "Test (OSS) / Tests (SQLite)" 
 - Delivery is autonomous, Codex no: a fresh Claude critic reads the plan — settled with the coordinator before the plan stage.
 - Find the cause from the newest failed run on main and from a local run of the same checks; fix the cause, never skip a test, disable a cop or weaken the workflow — settled with the coordinator before the plan stage.
 - Adding, removing or major-upgrading a dependency needs Etienne's approval — settled with the coordinator before the plan stage.
+- The delivery may reach ready while the zizmor "Checks" job stays red; only "CI (fork)" must be green; the pull request body records "Checks" as a limitation — settled by Etienne through the campaign coordinator during delivery (2026-12-20).
+- Bump jwt 3.2.0 → 3.4.0 and crass 1.0.8 → 1.0.10 in both lockfiles in one commit on this branch, exactly as upstream: the delivery evidence gate needs a passing Bundler Audit, and the fork's sync run 50604227819 could not bring upstream's fix in (its push was refused: the token lacks the `workflows` permission). The pull request body records the failed sync as a limitation — settled by Etienne through the campaign coordinator during delivery (2026-12-20).
 
 ## Open questions
 
@@ -127,6 +130,7 @@ No `architect` agent type is available in this session, so the author weighed th
 ## Files that change
 
 - `.github/workflows/test.yml` — `runs-on: ubuntu-24.04` becomes `runs-on: ubuntu-latest`, so the purge step runs on the image it was written for.
+- `Gemfile.lock`, `Gemfile.saas.lock` — jwt 3.4.0 and crass 1.0.10, exactly as upstream, so Bundler Audit passes and the next sync merges without conflict.
 - Possibly more, only if the local run or the branch CI run reveals a further failure: each such file is named in its own commit, with the cause.
 
 ## Order of work
